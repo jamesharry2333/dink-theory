@@ -42,6 +42,9 @@ export default function Navbar() {
                     {user ? (
                         <>
                             <NavLink to="/dashboard" onClick={() => setOpen(false)}>Dashboard</NavLink>
+                            <NavLink to="/book" className="btn btn--primary nav__cta" onClick={() => setOpen(false)}>
+                                Book
+                            </NavLink>
                             <button type="button" className="btn btn--ghost nav__cta" onClick={handleLogout}>
                                 Log out
                             </button>
