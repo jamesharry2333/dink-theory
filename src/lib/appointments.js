@@ -11,7 +11,7 @@ export async function getUserAppointments(userId) {
     return data || []
 }
 
-export async function createAppointment({ userId, service, date, time, notes }) {
+export async function createAppointment({ userId, name, email, service, date, time, notes }) {
     const { data, error } = await supabase
         .from('appointments')
         .insert({
@@ -25,6 +25,16 @@ export async function createAppointment({ userId, service, date, time, notes }) 
         .single()
 
     if (error) throw error
+
+    // Fire the confirmation email, but never let an email failure block the booking itself.
+    try {
+        await supabase.functions.invoke('send-booking-email', {
+            body: { name, email, service, date, time, notes },
+        })
+    } catch (emailErr) {
+        console.error('Booking email failed to send:', emailErr)
+    }
+
     return data
 }
 

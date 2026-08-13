@@ -43,6 +43,8 @@ export default function Book() {
         try {
             await createAppointment({
                 userId: user.id,
+                name: user.user_metadata?.name || 'Client',
+                email: user.email,
                 service: form.service,
                 date: form.date,
                 time: form.time,
